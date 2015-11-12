@@ -47,10 +47,16 @@ eg.
 
 `.x plot.r("ZMu_2015Dv4_STD_statByView.root",0,1)`
 
+Parameters are: wheel, station, sector, layer, phiSL. sector and layer default to 0 (=all toghether) and must be set only for granularities where sectors and/or layers are filled separately.
+phiSL defaults to 1 (=both phi SL for *byView g, otherwise set 1/3 to select either phi SL)
+
 A number of plots are implemented, they can be activated editing the script.
 
-### 20-fold plots: plotAll.r
-...
+### 20-fold plots:  plotAllWS.r
+Plot 4x5 plots
+`.x plotAllWS.r("ZMu_2015Dv4_STD_statByView.root",0,1)`
+
+parameters are sector (0=all for stat* granularity) and SL (1=both phi for *byView granularity)
 
 ### Summary tables
 ...
