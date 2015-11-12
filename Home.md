@@ -20,14 +20,14 @@ Example:
 
 `root -q -b 'readTree.r ( "/data/DT/ZMu_2015Dv4_STD/chain.h","ZMu_2015Dv4_STD", "statByView" )'
 `
-The first argument is the path of the chain.h produced by submission jobs (see above). The second is the base name of the output file, and the third is the desired granularity for the plots. Supported granularities are:
+The first argument is the path of the chain.h produced by submission jobs (see above). The second is the base name of the output file, and the third is the desired granularity for the plots. Supported granularities are (0 = merged)
 
-* `statByView` : merge sectors, merge the 2 phi SLs, merge all layers in the SL: histograms per Wh,St,SL view.
-* `statBySL`: merge sectors, keep the 3 SL separated, merge all layers in the SL: histograms per Wh,St,SL.
-* `statByLayer`:  merge sectors, keep all layers separately.
-* `SL` : each SL independently; merge all layers in the SL.
-* `chamberByView` 
-* `chamberByLayer`
+* `statByView` : merge sectors, merge the 2 phi SLs, merge all layers in the SL: Wh,St,Se=0,SL=phi/theta,L=0.
+* `statBySL`: merge sectors, keep the 3 SL separated, merge all layers in the SL: Wh,St,Se=0,SL,L=0.
+* `statByLayer`:  merge sectors, keep all layers separately: Wh,St,Se=0,SL,L.
+* `SL` : each SL independently; merge all layers in the SL: Wh,St,Se,SL,L=0.
+* `chamberByView`: 
+* `chamberByLayer`: 
 * `chamberByLayerLR` as above, but separate L and R hits. This is useful for alignment studies. Produces a LOT of plots - beware of memory issues.
 
 Supported but not widely used:
@@ -41,8 +41,10 @@ The output is a root file named as the [second argument]_[granularity].root, eg.
 ## 3. Plotter
 Plotting tools are located in (test/DTPlotter)[https://github.com/namapane/DTDQM/tree/master/DTOfflineAnalysis/test/DTPlotter]
 
+**Plot archiving** : the macro `printAll("png")` will create one pdf for each open canvas, with file names automatically set to include the histogram set, granularity, chamber/SL/layer identifier. "pdf" can also be specified as a format.
+
 ### Simple plots: plot.r
-Produce a set of individual plots for single chambers.
+Produce a set of plots of residuals and 2D correlations for single chambers.
 eg.
 
 `.x plot.r("ZMu_2015Dv4_STD_statByView.root",0,1)`
@@ -53,16 +55,17 @@ phiSL defaults to 1 (=both phi SL for *byView g, otherwise set 1/3 to select eit
 A number of plots are implemented, they can be activated editing the script.
 
 ### 20-fold plots:  plotAllWS.r
-Plot 4x5 plots
+Plot 4x5 plots in a canvas (station x wheel) for residuals, correlations etc.
 `.x plotAllWS.r("ZMu_2015Dv4_STD_statByView.root",0,1)`
 
-parameters are sector (0=all for stat* granularity) and SL (1=both phi for *byView granularity)
+parameters are sector (0=all for stat* granularity) and SL (1=both phi SLs for *byView granularity)
 
-### Plot archiving
-the macro `printAll("png")` will create one pdf for each open canvas, with file names automatically set to include the histogram set, granularity, chamber/SL/layer identifier. "pdf" can also be specified as a format.
+### Other plot sets:
+`plot12s.r` : Compare a given plot for the 12 sectors of a given W/S
 
 ### Summary tables
-...
+`fillTTrigTable.r`: Prepare table with residuals (can be converted into a ttrig calibration table, see Calibration Tools below)
 
-## 4. Calibration tools
+
+## 4. Calibration Tools
 Calibration tools are located in (test/DTPlotter)[https://github.com/namapane/DTDQM/tree/master/DTOfflineAnalysis/test/calib]
