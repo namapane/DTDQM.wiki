@@ -58,6 +58,9 @@ Plot 4x5 plots
 
 parameters are sector (0=all for stat* granularity) and SL (1=both phi for *byView granularity)
 
+### Plot archiving
+the macro `printAll("png")` will create one pdf for each open canvas, with file names automatically set to include the histogram set, granularity, chamber/SL/layer identifier. "pdf" can also be specified as a format.
+
 ### Summary tables
 ...
 
