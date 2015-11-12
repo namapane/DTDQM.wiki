@@ -22,16 +22,17 @@ Example:
 `
 The first argument is the path of the chain.h produced by submission jobs (see above). The second is the base name of the output file, and the third is the desired granularity for the plots. Supported granularities are (0 = merged)
 
-* `statByView` : merge sectors, merge the 2 phi SLs, merge all layers in the SL: Wh,St,Se=0,SL=phi/theta,L=0.
+* `statByView` : merge sectors, merge the 2 phi SLs, merge all layers in the SL: Wh,St,Se=0,SL=[(1+3),2],L=0.
 * `statBySL`: merge sectors, keep the 3 SL separated, merge all layers in the SL: Wh,St,Se=0,SL,L=0.
 * `statByLayer`:  merge sectors, keep all layers separately: Wh,St,Se=0,SL,L.
 * `SL` : each SL independently; merge all layers in the SL: Wh,St,Se,SL,L=0.
-* `chamberByView`: 
-* `chamberByLayer`: 
+* `chamberByView`: all sectors are independent, but merge the 2 phi SLs: Wh,St,Se,SL=[(1+3),2],L=0.
+* `chamberByLayer`: all layers independent: h,St,Se,SL,L. Produces a LOT of plots!
 * `chamberByLayerLR` as above, but separate L and R hits. This is useful for alignment studies. Produces a LOT of plots - beware of memory issues.
 
-Supported but not widely used:
+Also supported but not widely used:
 * `absWStatByView`: same as `statByView` but merge + and - wheels
+* `station`: whole station
 
 Other options can be set within the script (quality cuts, run selection, multiple plot sets etc.)
 
