@@ -13,7 +13,7 @@ The tree maker is implemented in [DTTreeBuilder.cc](https://github.com/namapane/
 * Use original segments from raw or re-reconstruct them
 * when re-reconstructing, apply additional calibration (t0i, ttrig, vdrift) or internal alignment
 
-Instructions for job submission are [here]().
+Instructions for job submission are [here](https://github.com/namapane/DTDQM/wiki/Job-submission).
 
 ## 2. Process trees and create histogram sets with the desired granularity
 The histogram creation tools is implemented in [test/root_lib/TTreeReader.cc](https://github.com/namapane/DTDQM/blob/master/DTOfflineAnalysis/test/root_lib/TTreeReader.cc). It can be run with the root macro [test/DTPlotter/readTree.r](https://github.com/namapane/DTDQM/blob/master/DTOfflineAnalysis/test/DTPlotter/readTree.r). 
